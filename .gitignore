@@ -3,6 +3,23 @@ __pycache__/
 *.py[codz]
 *$py.class
 
+# Virtual environments
+.venv/
+venv/
+
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+
+# Uploaded audio files (keep the folder structure via .gitkeep)
+storage/audio/*
+!storage/audio/.gitkeep
+
+# IDE / OS
+.vscode/
+.DS_Store
+
 # C extensions
 *.so
 
