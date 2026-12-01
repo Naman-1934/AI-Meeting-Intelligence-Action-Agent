@@ -68,4 +68,5 @@ class MeetingFile(UUIDPrimaryKeyMixin, TimestampMixin, Base):
         index=True,
     )
 
-    meeting: Mapped["Meeting"] = relationship()
+    meeting: Mapped["Meeting | None"] = relationship()
+    meeting_file: Mapped["MeetingFile | None"] = relationship()
