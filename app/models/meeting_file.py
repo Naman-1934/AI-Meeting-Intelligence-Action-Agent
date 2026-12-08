@@ -1,7 +1,7 @@
 import uuid
 from typing import TYPE_CHECKING
 
-# Check Contraint = . Whenever you insert or update a row, the database evaluates the condition; if it evaluates to FALSE, the operation is blocked and an error is raised
+# Check Constraint = Whenever you insert or update a row, the database evaluates the condition; if it evaluates to FALSE, the operation is blocked and an error is raised
 from sqlalchemy import BigInteger, CheckConstraint, Float, ForeignKey, String
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
