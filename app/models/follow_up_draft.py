@@ -39,12 +39,12 @@ class FollowUpDraft(UUIDPrimaryKeyMixin, TimestampMixin, Base):
         ),
 
         CheckConstraint(
-            "tone ININ ('professional', 'concise', 'friendly', 'executive')",
+            "tone IN ('professional', 'concise', 'friendly', 'executive')",
             name="valid_follow_up_tone",
         ),
 
         CheckConstraint(
-            "status IN ('draft', 'approved', 'sent', discarded')",
+            "status IN ('draft', 'approved', 'sent', 'discarded')",
             name="valid_follow_up_draft_status"
         ),
 

@@ -1,0 +1,15 @@
+1) alembic init alembic 
+-> alembic.ini — Alembic's main config file.
+alembic/env.py — The script Alembic runs to connect to PostgreSQL and inspect your Base.metadata.
+alembic/versions/ — Folder where migration files will live.
+
+2) alembic revision --autogenerate -m "initial_schema_13_tables"
+-> revision — revision creates a new versioned Python file inside alembic/versions/—in your case, e1d27b0eee60_initial_schema_13_tables.py.
+autogenerate — autogenerate connects to PostgreSQL, compares the live database against your SQLAlchemy models and automatically writes the upgrade() and downgrade() functions for every difference it finds.
+-m "initial_schema_13_tables" — -m "initial_schema_13_tables" attaches a human-readable label to the revision filename so you know what changed at a glance.
+
+3) alembic upgrade head
+-> upgrade — upgrade runs the upgrade() function in each migration script that hasn't been applied yet (in order)
+head — head means "the latest revision in your alembic/versions/ folder."
+
+-> It means: bring your database forward by running every migration file it hasn't applied yet, until it matches the newest migration file

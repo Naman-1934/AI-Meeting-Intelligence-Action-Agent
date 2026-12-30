@@ -40,7 +40,7 @@ class ActionItem(UUIDPrimaryKeyMixin, TimestampMixin, Base):
         name="valid_action_item_status",
     ),
     CheckConstraint(
-        "evidence_timestamp__seconds IS NULL OR evidence_timestamp_seconds >= 0",
+        "evidence_timestamp_seconds IS NULL OR evidence_timestamp_seconds >= 0",
         name="non_negative_evidence_timestamp",
     ),
     Index("ix_action_items_meeeting_id_status", "meeting_id", "status"),

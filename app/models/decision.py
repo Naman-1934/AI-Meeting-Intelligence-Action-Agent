@@ -26,7 +26,7 @@ class Decision(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     __tablename__ = "decisions"
     __table_args__ = (
         CheckConstraint(
-            "status IN ('decided', 'pending', 'revisited', 'cancelled',)",
+            "status IN ('decided', 'pending', 'revisited', 'cancelled')",
             name="valid_decision_status",
         ),
         CheckConstraint(

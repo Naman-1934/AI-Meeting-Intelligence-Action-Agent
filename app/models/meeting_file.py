@@ -17,7 +17,7 @@ class MeetingFile(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     __table_args__ = (
         CheckConstraint("file_size_bytes > 0", name="positive_file_size"),
         CheckConstraint(
-            "duration_seconds IS NULL OR duration__seconds >= 0",
+            "duration_seconds IS NULL OR duration_seconds >= 0",
             name="non_negative_duration",
         ),
     )
@@ -68,5 +68,4 @@ class MeetingFile(UUIDPrimaryKeyMixin, TimestampMixin, Base):
         index=True,
     )
 
-    meeting: Mapped["Meeting | None"] = relationship()
-    meeting_file: Mapped["MeetingFile | None"] = relationship()
+    meeting: Mapped["Meeting"] = relationship()
