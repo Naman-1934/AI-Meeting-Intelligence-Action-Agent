@@ -11,5 +11,13 @@ autogenerate — autogenerate connects to PostgreSQL, compares the live database
 3) alembic upgrade head
 -> upgrade — upgrade runs the upgrade() function in each migration script that hasn't been applied yet (in order)
 head — head means "the latest revision in your alembic/versions/ folder."
+-> It means: bring your database forward by running every migration file it hasn't applied yet, until it matches the newest migration file.
 
--> It means: bring your database forward by running every migration file it hasn't applied yet, until it matches the newest migration file
+4) cat app/models/user.py
+-> The cat command (short for concatenate) is a core Linux utility used to read, display, combine, and create text files directly in the terminal.
+
+5) from dotenv import load_dotenv
+-> python-dotenv reads key-value pairs from a .env file and loads them into your environment variables (os.environ) so your code can access sensitive configuration settings without hardcoding them. 
+
+6) from pydantic import BaseModel
+-> We use Pydantic's BaseModel to turn standard Python type hints into active runtime data validation and parsing.

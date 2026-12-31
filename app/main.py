@@ -8,6 +8,10 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 
+# Importing app/api/routes/auth.py file.
+from app.api.routes.auth import router as auth_router
+
+
 from app.db.session import engine, get_db
 from app import db
 
@@ -22,6 +26,8 @@ app = FastAPI(
     version="0.1.0",
     lifespan=lifespan,
 )
+
+app.include_router(auth_router)
 
 @app.get("/health", tags=["Health"])
 def health_check(db:Annotated[Session, Depends(get_db)]) -> dict[str, str]:
